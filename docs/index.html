@@ -196,7 +196,9 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
   <div class="dl">
     <div class="card"><h4>🌐 Browser</h4><p>Runs right here — desktop Chrome, Safari, Firefox or Edge. Keyboard or controller.</p><a class="btn" href="play/">PLAY NOW</a></div>
     <div class="card"><h4> macOS</h4><p>Universal (Apple Silicon + Intel), launches fullscreen. macOS 10.15+.</p>
-      <ol><li>Unzip and drag <code>PixelRealm.app</code> to Applications.</li><li>First launch: right-click → <b>Open</b> (the app isn't notarized).</li></ol>
+      <ol><li>Unzip and drag <code>Pixel Realm.app</code> to Applications.</li><li>First launch: if macOS says <i>“Apple could not verify Pixel Realm…”</i>, click <b>Done</b>, then open  → System Settings → <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li></ol>
+      <p style="font-size:13px">Or run once in Terminal:<br><code style="display:block;margin-top:6px;padding:8px;font-size:12px;word-break:break-all">xattr -dr com.apple.quarantine "/Applications/Pixel Realm.app"</code></p>
+      <p style="font-size:12px">The warning appears because the game isn't notarized by Apple yet — it's not malware.</p>
       <a class="btn" href="downloads/PixelRealm-macOS.zip">DOWNLOAD .ZIP</a></div>
     <div class="card"><h4>📱 iPhone</h4><p>Build it yourself with Xcode until the App Store release.</p>
       <ol><li>Clone the repo and open it in Godot 4.4.</li><li>Project → Export → iOS: enter your Apple Team ID, Export Project.</li><li>Open the <code>.xcodeproj</code>, plug in your iPhone, press ▶ Run.</li></ol>
