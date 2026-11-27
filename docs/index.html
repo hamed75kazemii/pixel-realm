@@ -75,6 +75,7 @@ footer .me img{height:96px;width:auto;flex:none}
 footer .me h3{color:var(--gold2);font-size:20px;margin:2px 0 6px}
 footer .me p{color:#cfc4dc;font-size:14px;margin-bottom:8px}
 footer .fine{max-width:900px;margin:0 auto}
+.vid{display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid var(--line);box-shadow:8px 8px 0 #000}
 /* ---- motion ---- */
 nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:var(--gold)}
 nav a{position:relative;transition:color .2s}nav a.act{color:var(--gold2)}
@@ -120,7 +121,7 @@ nav a:hover::after,nav a.act::after{transform:scaleX(1)}
 </style>
 </head>
 <body>
-<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#soon">Coming soon</a><button class="btn wl" type="button" style="padding:8px 14px;font-size:13px">♡ WISHLIST</button></nav>
+<nav><b>PIXEL REALM</b><a href="#gameplay">Gameplay</a><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#soon">Coming soon</a><button class="btn wl" type="button" style="padding:8px 14px;font-size:13px">♡ WISHLIST</button></nav>
 
 <header class="hero">
   <img src="img/shots/forest.png" alt="">
@@ -130,13 +131,22 @@ nav a:hover::after,nav a.act::after{transform:scaleX(1)}
     <p class="tag">Five chapters. One cursed night. A blade, a bow and a satchel of potions.</p>
     <div class="btns">
       <button class="btn wl" type="button">♡ JOIN THE WISHLIST</button>
-      <a class="btn o" href="#story">EXPLORE THE GAME</a>
+      <a class="btn o" href="#gameplay">▶ WATCH GAMEPLAY</a>
     </div>
     <div class="cast">
       <img src="img/sprites/hero_slash.png" alt="Knight"><img src="img/sprites/zombie.png" alt="Zombie"><img src="img/sprites/wolfman.png" alt="Wolfman"><img src="img/sprites/dracula.png" alt="Dracula">
     </div>
   </div>
 </header>
+
+<section id="gameplay" style="padding-bottom:20px">
+  <h2>GAMEPLAY</h2>
+  <p class="sub">One minute of blades, potion spells and two boss fights.</p>
+  <video class="vid" controls playsinline preload="none" poster="video/poster.jpg">
+    <source src="video/demo.mp4" type="video/mp4">
+    Your browser can't play this video. <a href="video/demo.mp4">Open the file</a>.
+  </video>
+</section>
 
 <section id="story">
   <h2>THE STORY</h2>
@@ -269,7 +279,7 @@ $$('section[id]').forEach(x=>spy.observe(x));
 // reveal on scroll, staggered inside each group
 if(!calm){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
-  $$('section h2,section .sub,.story>*,.card,.row figure,.gal img,#soon .btns,footer .me').forEach(el=>{
+  $$('section h2,section .sub,.vid,.story>*,.card,.row figure,.gal img,#soon .btns,footer .me').forEach(el=>{
     const i=[...el.parentNode.children].indexOf(el); el.style.setProperty('--d',Math.min(i,8)*.06+'s'); el.classList.add('rv'); io.observe(el)});
 }
 
