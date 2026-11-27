@@ -33,14 +33,6 @@ h1{font-size:clamp(48px,10vw,120px);letter-spacing:8px;color:var(--gold);text-sh
 section{max-width:1120px;margin:0 auto;padding:90px 24px}
 h2{font-size:32px;color:var(--gold);letter-spacing:4px;margin-bottom:10px}
 .sub{color:var(--mute);margin-bottom:40px}
-.chap{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-bottom:56px}
-.chap:nth-child(even) .pic{order:2}
-.chap .pic{border:2px solid var(--line);box-shadow:8px 8px 0 #000}
-.chap h3{color:var(--gold2);font-size:22px;margin-bottom:6px}
-.chap .n{color:var(--blood);font-size:13px;letter-spacing:3px}
-.chap p{color:#cfc4dc}
-.boss{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:var(--panel);border-left:3px solid var(--blood)}
-.boss img{height:64px;width:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);padding:22px}
 .card h4{color:var(--gold2);margin-bottom:6px}
@@ -52,12 +44,7 @@ h2{font-size:32px;color:var(--gold);letter-spacing:4px;margin-bottom:10px}
 .row.sm img{height:72px}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .gal img{border:1px solid var(--line);cursor:zoom-in}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{color:var(--gold)}td:first-child{color:var(--gold2)}
 button.btn{font:inherit;font-weight:700;cursor:pointer}
-code{background:#000;padding:2px 6px;color:var(--gold2)}
-ol{padding-left:20px;color:#cfc4dc;font-size:15px}
 footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;color:var(--mute);font-size:13px}
 #wlm{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:60;padding:16px}
 #wlm.on{display:grid}
@@ -73,14 +60,71 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
 @media(max-width:760px){#wlfab{display:block}footer{padding-bottom:100px}}
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;cursor:zoom-out}
 #lb img{max-width:94vw;max-height:92vh}
-@media(max-width:760px){.chap{grid-template-columns:1fr}.chap:nth-child(even) .pic{order:0}nav a{display:none}nav a.btn{display:inline-block}.cast img{height:70px}}
+@media(max-width:760px){.story{grid-template-columns:1fr}nav a{display:none}nav a.btn{display:inline-block}.cast img{height:70px}}
+.n{color:var(--blood);font-size:13px;letter-spacing:3px}
+.story{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.story .txt p{color:#cfc4dc;margin-bottom:16px}.story .txt b{color:var(--gold2)}
+.slides{position:relative;aspect-ratio:16/9;border:2px solid var(--line);box-shadow:8px 8px 0 #000;overflow:hidden;background:#000}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s,transform 6s linear;pointer-events:none}
+.slides img.on{opacity:1;transform:scale(1);pointer-events:auto;cursor:zoom-in}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center}
+.dots button{width:12px;height:12px;border:2px solid var(--gold);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--gold)}
+footer .me{display:flex;gap:20px;align-items:center;justify-content:center;text-align:left;max-width:620px;margin:0 auto 30px;padding:22px;background:var(--panel);border:1px solid var(--line)}
+footer .me img{height:96px;width:auto;flex:none}
+footer .me h3{color:var(--gold2);font-size:20px;margin:2px 0 6px}
+footer .me p{color:#cfc4dc;font-size:14px;margin-bottom:8px}
+footer .fine{max-width:900px;margin:0 auto}
+/* ---- motion ---- */
+nav::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0)*100%);background:var(--gold)}
+nav a{position:relative;transition:color .2s}nav a.act{color:var(--gold2)}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+nav a:hover::after,nav a.act::after{transform:scaleX(1)}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>img{transition:transform .25s ease-out}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:130%;transition:left .5s}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #5a3410}
+.card{position:relative;transition:transform .15s,border-color .2s;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(232,183,74,.16),transparent 70%)}
+.card:hover{border-color:var(--gold)}.card:hover::before{opacity:1}
+.row figure img{transition:transform .15s,filter .15s;cursor:pointer}
+.row figure:hover img{transform:translateY(-8px) scale(1.08);filter:drop-shadow(0 0 10px rgba(232,183,74,.5))}
+.gal img{transition:transform .25s,border-color .25s,filter .25s}
+.gal img:hover{transform:scale(1.03);border-color:var(--gold);filter:brightness(1.15);position:relative;z-index:1}
+#lb img{animation:pop .2s ease-out}
+#beasts figure{position:relative;user-select:none;-webkit-user-select:none}
+#beasts img.hit{animation:hit .25s steps(4)}
+#beasts img.dead{transform:rotate(90deg) translateX(20px)!important;opacity:0;filter:grayscale(1);transition:transform .4s,opacity .8s .3s}
+.dmg{position:absolute;pointer-events:none;color:#ff5a6e;font-weight:700;font-size:20px;text-shadow:2px 2px 0 #000;animation:dmg .7s ease-out forwards;z-index:5}
+.dmg.coin{color:var(--gold2)}
+#kills{color:var(--gold2)}
+@keyframes hit{0%{filter:brightness(4);transform:translateX(-6px)}50%{filter:brightness(4);transform:translateX(6px)}100%{filter:none;transform:none}}
+@keyframes dmg{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-60px);opacity:0}}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{text-shadow:0 6px 0 #5a3410,0 0 70px rgba(232,183,74,.7)}}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1{animation:up .7s both,glow 4s 1s ease-in-out infinite}
+  .hero .tag{animation:up .7s .15s both}.hero .btns{animation:up .7s .3s both}.hero .cast{animation:up .7s .45s both}
+  .cast img{animation:bob 1.2s steps(3) infinite}
+  .cast img:nth-child(2){animation-delay:.3s}.cast img:nth-child(3){animation-delay:.6s}.cast img:nth-child(4){animation-delay:.9s}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .6s var(--d,0s),transform .6s var(--d,0s)}
+  .rv.show{opacity:1;transform:none}
+  .card.rv.show{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,border-color .2s,opacity .6s}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides img{transition:opacity .2s;transform:none}}
+@media(max-width:760px){footer .me{flex-direction:column;text-align:center}.story{grid-template-columns:1fr;gap:24px}}
 </style>
 </head>
 <body>
-<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#controls">Controls</a><a href="#soon">Coming soon</a><button class="btn wl" type="button" style="padding:8px 14px;font-size:13px">♡ WISHLIST</button></nav>
+<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#soon">Coming soon</a><button class="btn wl" type="button" style="padding:8px 14px;font-size:13px">♡ WISHLIST</button></nav>
 
 <header class="hero">
   <img src="img/shots/forest.png" alt="">
+  <canvas id="embers" aria-hidden="true"></canvas>
   <div class="in">
     <h1>PIXEL REALM</h1>
     <p class="tag">Five chapters. One cursed night. A blade, a bow and a satchel of potions.</p>
@@ -96,32 +140,18 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
 
 <section id="story">
   <h2>THE STORY</h2>
-  <p class="sub">Count Dracula has risen. His curse spreads from the fields to the sea — and every chapter leads you one step closer to his ghost ship.</p>
-
-  <div class="chap"><img class="pic" src="img/shots/farm.png" alt="Farm"><div>
-    <span class="n">CHAPTER I</span><h3>The Burning Fields</h3>
-    <p>Night falls over Ashfield. The dead claw out of the old graveyard and goblin raiders follow, burning the fields. Old farmer Hollis begs you to drive them off before nothing is left.</p>
-    <div class="boss"><img src="img/sprites/orc_warlord.png" alt=""><span>Boss: <b>Grukk the Orc Warlord</b> — reward: <b>Bow</b></span></div></div></div>
-
-  <div class="chap"><img class="pic" src="img/shots/forest2.png" alt="Forest"><div>
-    <span class="n">CHAPTER II</span><h3>Blackwood</h3>
-    <p>Blackwood is older than any kingdom. Someone snuffed its three Moonstones, and now wolfmen and restless skeletons prowl the trails. Relight them and the forest's guardian must show itself.</p>
-    <div class="boss"><img src="img/sprites/minotaur.png" alt=""><span>Boss: <b>The Horned Warden</b> — reward: <b>Spear</b></span></div></div></div>
-
-  <div class="chap"><img class="pic" src="img/shots/town.png" alt="Town"><div>
-    <span class="n">CHAPTER III</span><h3>Shadows over Greyhaven</h3>
-    <p>The lanterns still burn, but the streets belong to cutthroats and walking bones. Rescue the trapped villagers — one of them knows why the Mayor serves the Count.</p>
-    <div class="boss"><img src="img/sprites/frankenstein.png" alt=""><span>Boss: <b>The Butcher</b> — reward: <b>Mace</b></span></div></div></div>
-
-  <div class="chap"><img class="pic" src="img/shots/beach.png" alt="Beach"><div>
-    <span class="n">CHAPTER IV</span><h3>Saltmere Cove</h3>
-    <p>Pirates load barrels of blood onto boats bound for the Count's ghost ship. Destroy the barrels before they sail — and survive a captain who brought a pistol to a sword fight.</p>
-    <div class="boss"><img src="img/sprites/skeleton_captain.png" alt=""><span>Boss: <b>Captain Bonehook</b> — reward: <b>Katana</b></span></div></div></div>
-
-  <div class="chap"><img class="pic" src="img/shots/ship.png" alt="Ship"><div>
-    <span class="n">CHAPTER V</span><h3>The Crimson Wraith</h3>
-    <p>Four blood crystals pulse below the masts, feeding the Count's undying strength. Shatter them, then end Count Dracula — forever.</p>
-    <div class="boss"><img src="img/sprites/dracula.png" alt=""><span>Final boss: <b>Count Dracula</b></span></div></div></div>
+  <p class="sub">One cursed night. One long road to the sea.</p>
+  <div class="story">
+    <div class="slides" id="slides">
+      <img class="on" src="img/shots/farm.png" alt="Farmland at night"><img src="img/shots/forest2.png" alt="Ancient forest"><img src="img/shots/town.png" alt="Lantern-lit town"><img src="img/shots/beach.png" alt="Cove"><img src="img/shots/ship.png" alt="Ghost ship">
+      <div class="dots"></div>
+    </div>
+    <div class="txt">
+      <p>Count Dracula has risen, and his curse is spreading across the realm. It begins quietly: the dead clawing out of a village graveyard while the fields burn.</p>
+      <p>From there the trail leads outward, through places far older and darker than the farmland you started in. Every land you free hands you a new weapon, and a harder truth about who serves the Count.</p>
+      <p>Somewhere past the shoreline, his ship is waiting. <b>End him before the night does.</b></p>
+    </div>
+  </div>
 </section>
 
 <section id="features" style="padding-top:20px">
@@ -161,7 +191,8 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
   </div>
 
   <h2 style="margin-top:80px">BESTIARY</h2>
-  <div class="row">
+  <p class="sub">Go on, hit one. <span id="kills"></span></p>
+  <div class="row" id="beasts">
     <figure><img src="img/sprites/zombie.png" alt=""><figcaption>Zombie</figcaption></figure>
     <figure><img src="img/sprites/goblin.png" alt=""><figcaption>Goblin</figcaption></figure>
     <figure><img src="img/sprites/wolfman.png" alt=""><figcaption>Wolfman</figcaption></figure>
@@ -182,24 +213,6 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
   </div>
 </section>
 
-<section id="controls" style="padding-top:20px">
-  <h2>CONTROLS</h2>
-  <p class="sub">Every button can be remapped in Settings. F11 / ⌃⌘F toggles fullscreen.</p>
-  <table>
-    <tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Xbox controller</th></tr>
-    <tr><td>Move</td><td>WASD</td><td>Left stick</td></tr>
-    <tr><td>Aim</td><td>Mouse</td><td>Right stick</td></tr>
-    <tr><td>Light attack</td><td>Left click / J</td><td>X</td></tr>
-    <tr><td>Heavy attack (hold)</td><td>Right click / K</td><td>Y</td></tr>
-    <tr><td>Dodge</td><td>Space</td><td>A</td></tr>
-    <tr><td>Guard / parry</td><td>Shift / L</td><td>RB</td></tr>
-    <tr><td>Switch weapon</td><td>Q</td><td>LB</td></tr>
-    <tr><td>Interact</td><td>E</td><td>B</td></tr>
-    <tr><td>Spells</td><td>1 – 4</td><td>D-pad</td></tr>
-    <tr><td>Pause</td><td>Esc / P</td><td>Menu</td></tr>
-  </table>
-</section>
-
 <section id="soon" style="padding-top:20px;text-align:center">
   <h2>COMING SOON</h2>
   <p class="sub">Pixel Realm is still in development and isn't available to play or download yet.</p>
@@ -208,9 +221,18 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
 </section>
 
 <footer>
-  Pixel Realm · made with Godot 4<br>
+  <div class="me">
+    <img src="img/sprites/hero_knight.png" alt="">
+    <div>
+      <span class="n">CREATED BY</span>
+      <h3>Hamed Kazemi</h3>
+      <p>Independent game developer. I design, program and put together Pixel Realm on my own: the combat, the levels and this site.</p>
+      <a href="https://github.com/hamed75kazemii" target="_blank" rel="noopener">github.com/hamed75kazemii</a>
+    </div>
+  </div>
+  <p class="fine">Pixel Realm · made with Godot 4<br>
   Character &amp; world art: Liberated Pixel Cup contributors (CC-BY-SA / OGA-BY) via the Universal LPC Spritesheet Generator and LPC Revised by ElizaWy · Music: Ninja Adventure by Pixel-Boy &amp; AAA (CC0).<br>
-  Full credits in <a href="CREDITS.md">CREDITS.md</a>.
+  Full credits in <a href="CREDITS.md">CREDITS.md</a>.</p>
 </footer>
 
 
@@ -230,11 +252,64 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
 <button class="btn wl" id="wlfab" type="button">♡ JOIN THE WISHLIST</button>
 <div id="lb" onclick="this.style.display='none'"><img alt=""></div>
 <script>
-document.querySelectorAll('.gal img,.chap .pic').forEach(i=>i.onclick=()=>{const l=document.getElementById('lb');l.querySelector('img').src=i.src;l.style.display='grid'});
+document.querySelectorAll('.gal img,.slides img').forEach(i=>i.onclick=()=>{const l=document.getElementById('lb');l.querySelector('img').src=i.src;l.style.display='grid'});
+
+// ---- motion & interaction ----
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(hover:hover)').matches;
+const $$=q=>[...document.querySelectorAll(q)];
+
+// scroll progress + active nav link
+const navEl=document.querySelector('nav');
+const onScroll=()=>navEl.style.setProperty('--p',Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)));
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+const links=$$('nav a[href^="#"]');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('section[id]').forEach(x=>spy.observe(x));
+
+// reveal on scroll, staggered inside each group
+if(!calm){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});
+  $$('section h2,section .sub,.story>*,.card,.row figure,.gal img,#soon .btns,footer .me').forEach(el=>{
+    const i=[...el.parentNode.children].indexOf(el); el.style.setProperty('--d',Math.min(i,8)*.06+'s'); el.classList.add('rv'); io.observe(el)});
+}
+
+// story slideshow
+(()=>{const box=document.getElementById('slides'),im=[...box.querySelectorAll('img')],dots=box.querySelector('.dots');let i=0,t;
+  const go=n=>{i=(n+im.length)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))};
+  im.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Scene '+(k+1));b.onclick=()=>{go(k);play()};dots.append(b)});
+  const play=()=>{clearInterval(t);if(!calm)t=setInterval(()=>go(i+1),4500)};
+  box.addEventListener('mouseenter',()=>clearInterval(t));box.addEventListener('mouseleave',play);go(0);play()})();
+
+// hero: parallax + embers
+(()=>{const hero=document.querySelector('.hero'),bg=hero.querySelector('img'),c=document.getElementById('embers');if(calm)return;
+  if(fine)hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();bg.style.transform=`scale(1.1) translate(${-(e.clientX/r.width-.5)*24}px,${-((e.clientY-r.top)/r.height-.5)*16}px)`});
+  const x=c.getContext('2d');let W,H,on=true,ps=[];
+  const size=()=>{W=c.width=hero.clientWidth;H=c.height=hero.clientHeight};size();addEventListener('resize',size);
+  const mk=y=>({x:Math.random()*W,y:y??H+10,s:2+(Math.random()*3|0),v:.3+Math.random()*.9,w:Math.random()*6.28,a:.3+Math.random()*.6});
+  for(let i=0;i<60;i++)ps.push(mk(Math.random()*H));
+  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on)requestAnimationFrame(tick)}).observe(hero);
+  function tick(){if(!on)return;x.clearRect(0,0,W,H);ps.forEach((p,i)=>{p.y-=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.4;
+    x.fillStyle=`rgba(255,${150+p.s*18},70,${p.a*Math.min(1,p.y/(H*.4))})`;x.fillRect(p.x|0,p.y|0,p.s,p.s);if(p.y<-10)ps[i]=mk()});requestAnimationFrame(tick)}
+  requestAnimationFrame(tick)})();
+
+// cards: tilt + cursor glow
+if(fine&&!calm)$$('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');c.style.setProperty('--ry',(px-.5)*8+'deg');c.style.setProperty('--rx',(.5-py)*8+'deg')});
+  c.addEventListener('mouseleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')})});
+
+// bestiary: hit the monsters
+(()=>{let kills=0;const out=document.getElementById('kills');
+  const pop=(fig,txt,cls)=>{const d=document.createElement('span');d.className='dmg '+(cls||'');d.textContent=txt;d.style.left=40+Math.random()*20+'%';d.style.top='10%';fig.append(d);setTimeout(()=>d.remove(),700)};
+  $$('#beasts figure').forEach(fig=>{const im=fig.querySelector('img');let hp=3;
+    im.addEventListener('click',()=>{if(hp<=0)return;const n=8+(Math.random()*9|0);hp--;pop(fig,'-'+n);
+      im.classList.remove('hit');void im.offsetWidth;im.classList.add('hit');
+      if(hp<=0){im.classList.add('dead');pop(fig,'+1 ●','coin');kills++;out.textContent='Slain: '+kills;
+        setTimeout(()=>{im.classList.remove('dead','hit');hp=3},2200)}})})})();
 
 // ---- wishlist ----
 // Submissions are emailed to WISHLIST_EMAIL via formsubmit.co (first submission sends a one-time activation email).
-const WISHLIST_EMAIL = "REPLACE_WITH_YOUR_EMAIL";
+const WISHLIST_EMAIL = "hamed75kazemii@gmail.com";
 const wlm=document.getElementById('wlm'), wlf=document.getElementById('wlf'), msg=wlf.querySelector('.msg');
 const markDone=()=>document.querySelectorAll('.wl').forEach(b=>{b.classList.add('done');b.textContent='✓ ON THE WISHLIST'});
 let joined=false; try{joined=localStorage.getItem('pr_wishlist')==='1'}catch(e){}
