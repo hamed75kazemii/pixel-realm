@@ -40,5 +40,5 @@ bindings, audio · `menu.gd` / `splash.gd` / `settings_panel.gd` / `pause.gd` / 
 Credits: `assets/CREDITS.md`
 
 ## Website
-Live: https://hamed75kazemii.github.io/pixel-realm/ (GitHub Pages from `docs/`).
+Live: https://hamed75kazemii.github.io/pixel-realm/ — game showcase site (GitHub Pages from `docs/`).
 Self-host: `cd docs && docker compose up -d` → http://localhost:8080
