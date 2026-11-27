@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Realm — a pixel-art action RPG</title>
-<meta name="description" content="Pixel Realm: a 5-chapter pixel-art action RPG. Sword, bow, spells, boss fights. Play in your browser, on macOS, or on iPhone.">
+<meta name="description" content="Pixel Realm: a 5-chapter pixel-art action RPG. Sword, bow, spells, boss fights. Coming soon to iPhone and Mac.">
 <meta property="og:title" content="Pixel Realm">
-<meta property="og:description" content="Five chapters. One cursed night. Play free in your browser.">
+<meta property="og:description" content="Five chapters. One cursed night. Coming soon.">
 <meta property="og:image" content="img/shots/forest.png">
 <link rel="icon" href="img/sprites/hero_knight.png">
 <style>
@@ -55,9 +55,6 @@ h2{font-size:32px;color:var(--gold);letter-spacing:4px;margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 th{color:var(--gold)}td:first-child{color:var(--gold2)}
-.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.dl .card{display:flex;flex-direction:column;gap:12px}
-.dl .card>.btn{align-self:flex-start;margin-top:auto}
 button.btn{font:inherit;font-weight:700;cursor:pointer}
 code{background:#000;padding:2px 6px;color:var(--gold2)}
 ol{padding-left:20px;color:#cfc4dc;font-size:15px}
@@ -80,7 +77,7 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
 </style>
 </head>
 <body>
-<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#controls">Controls</a><a href="#download">Download</a><a class="btn" href="play/" style="padding:8px 14px;font-size:13px">PLAY</a></nav>
+<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#controls">Controls</a><a href="#soon">Coming soon</a><button class="btn wl" type="button" style="padding:8px 14px;font-size:13px">♡ WISHLIST</button></nav>
 
 <header class="hero">
   <img src="img/shots/forest.png" alt="">
@@ -88,9 +85,8 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
     <h1>PIXEL REALM</h1>
     <p class="tag">Five chapters. One cursed night. A blade, a bow and a satchel of potions.</p>
     <div class="btns">
-      <a class="btn" href="play/">▶ PLAY IN BROWSER</a>
-      <a class="btn o" href="#download" id="heroDl">DOWNLOAD FOR MAC</a>
-      <button class="btn o wl" type="button">♡ iPHONE WISHLIST</button>
+      <button class="btn wl" type="button">♡ JOIN THE WISHLIST</button>
+      <a class="btn o" href="#story">EXPLORE THE GAME</a>
     </div>
     <div class="cast">
       <img src="img/sprites/hero_slash.png" alt="Knight"><img src="img/sprites/zombie.png" alt="Zombie"><img src="img/sprites/wolfman.png" alt="Wolfman"><img src="img/sprites/dracula.png" alt="Dracula">
@@ -204,20 +200,11 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
   </table>
 </section>
 
-<section id="download" style="padding-top:20px">
-  <h2>DOWNLOAD</h2>
-  <p class="sub">Free. No account, no ads.</p>
-  <div class="dl">
-    <div class="card"><h4>🌐 Browser</h4><p>Runs right here — desktop Chrome, Safari, Firefox or Edge. Keyboard or controller.</p><a class="btn" href="play/">PLAY NOW</a></div>
-    <div class="card"><h4> macOS</h4><p>Universal (Apple Silicon + Intel), launches fullscreen. macOS 10.15+.</p>
-      <ol><li>Unzip and drag <code>Pixel Realm.app</code> to Applications.</li><li>First launch: if macOS says <i>“Apple could not verify Pixel Realm…”</i>, click <b>Done</b>, then open  → System Settings → <b>Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</li></ol>
-      <p style="font-size:13px">Or run once in Terminal:<br><code style="display:block;margin-top:6px;padding:8px;font-size:12px;word-break:break-all">xattr -dr com.apple.quarantine "/Applications/Pixel Realm.app"</code></p>
-      <p style="font-size:12px">The warning appears because the game isn't notarized by Apple yet — it's not malware.</p>
-      <a class="btn" href="downloads/PixelRealm-macOS.zip">DOWNLOAD .ZIP</a></div>
-    <div class="card"><h4>📱 iPhone</h4><p>Build it yourself with Xcode until the App Store release.</p>
-      <ol><li>Clone the repo and open it in Godot 4.4.</li><li>Project → Export → iOS: enter your Apple Team ID, Export Project.</li><li>Open the <code>.xcodeproj</code>, plug in your iPhone, press ▶ Run.</li></ol>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto"><button class="btn wl" type="button">♡ JOIN iPHONE WISHLIST</button><a class="btn o" href="https://github.com/hamed75kazemii/pixel-realm" id="repo">SOURCE</a></div></div>
-  </div>
+<section id="soon" style="padding-top:20px;text-align:center">
+  <h2>COMING SOON</h2>
+  <p class="sub">Pixel Realm is still in development and isn't available to play or download yet.</p>
+  <div class="btns"><button class="btn wl" type="button">♡ JOIN THE WISHLIST</button></div>
+  <p style="margin-top:18px;color:var(--mute);font-size:14px">Leave your email and we'll tell you the day it launches.</p>
 </section>
 
 <footer>
@@ -231,25 +218,25 @@ footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;colo
   <form class="box" id="wlf">
     <button type="button" class="x" aria-label="Close">✕</button>
     <img src="img/sprites/hero_knight.png" alt="" style="height:72px;width:auto;margin:0 auto 10px">
-    <h3 id="wlt">Pixel Realm for iPhone</h3>
-    <p>Add it to your wishlist and we'll email you the day it lands on the App Store (or TestFlight beta).</p>
+    <h3 id="wlt">Pixel Realm wishlist</h3>
+    <p>Add it to your wishlist and we'll email you the day it launches.</p>
     <input type="email" name="email" required placeholder="you@email.com" autocomplete="email">
-    <label class="ck"><input type="checkbox" name="beta" checked> I want to test the beta on TestFlight</label>
+    <label class="ck"><input type="checkbox" name="beta" checked> I want to try the beta before launch</label>
     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
     <button class="btn" type="submit" style="width:100%">♡ ADD TO WISHLIST</button>
     <p class="msg" aria-live="polite"></p>
   </form>
 </div>
-<button class="btn wl" id="wlfab" type="button">♡ JOIN iPHONE WISHLIST</button>
+<button class="btn wl" id="wlfab" type="button">♡ JOIN THE WISHLIST</button>
 <div id="lb" onclick="this.style.display='none'"><img alt=""></div>
 <script>
 document.querySelectorAll('.gal img,.chap .pic').forEach(i=>i.onclick=()=>{const l=document.getElementById('lb');l.querySelector('img').src=i.src;l.style.display='grid'});
 
-// ---- iPhone wishlist ----
+// ---- wishlist ----
 // Submissions are emailed to WISHLIST_EMAIL via formsubmit.co (first submission sends a one-time activation email).
 const WISHLIST_EMAIL = "REPLACE_WITH_YOUR_EMAIL";
 const wlm=document.getElementById('wlm'), wlf=document.getElementById('wlf'), msg=wlf.querySelector('.msg');
-const markDone=()=>document.querySelectorAll('.wl').forEach(b=>{b.classList.add('done');b.textContent='✓ ON THE iPHONE WISHLIST'});
+const markDone=()=>document.querySelectorAll('.wl').forEach(b=>{b.classList.add('done');b.textContent='✓ ON THE WISHLIST'});
 let joined=false; try{joined=localStorage.getItem('pr_wishlist')==='1'}catch(e){}
 if(joined) markDone();
 document.querySelectorAll('.wl').forEach(b=>b.addEventListener('click',()=>{wlm.classList.add('on');msg.textContent='';setTimeout(()=>wlf.email.focus(),50)}));
@@ -262,7 +249,7 @@ wlf.addEventListener('submit',async e=>{
   const btn=wlf.querySelector('button[type=submit]'); btn.disabled=true; msg.style.color='var(--mute)'; msg.textContent='Adding you…';
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+WISHLIST_EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({email:wlf.email.value,testflight_beta:wlf.beta.checked?'yes':'no',device:navigator.userAgent,_subject:'Pixel Realm iPhone wishlist',_template:'table'})});
+      body:JSON.stringify({email:wlf.email.value,testflight_beta:wlf.beta.checked?'yes':'no',device:navigator.userAgent,_subject:'Pixel Realm wishlist',_template:'table'})});
     if(!r.ok) throw 0;
     try{localStorage.setItem('pr_wishlist','1')}catch(e){}
     markDone(); msg.style.color='#7fd18b'; msg.textContent="You're on the list! We'll email you at launch.";
