@@ -1,0 +1,664 @@
+{
+ "hero_knight": {
+  "anims": {
+   "idle": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "run": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "guard": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "backslash": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "halfslash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "jump": {
+    "frames": 5,
+    "rows": 4,
+    "cell": 64
+   },
+   "cast": {
+    "frames": 7,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "hero_ranger": {
+  "anims": {
+   "idle": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "run": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "guard": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "backslash": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "halfslash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "jump": {
+    "frames": 5,
+    "rows": 4,
+    "cell": 64
+   },
+   "cast": {
+    "frames": 7,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "hero_crimson": {
+  "anims": {
+   "idle": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "run": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "guard": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "backslash": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "halfslash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "jump": {
+    "frames": 5,
+    "rows": 4,
+    "cell": 64
+   },
+   "cast": {
+    "frames": 7,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "hero_shadow": {
+  "anims": {
+   "idle": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "run": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "guard": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "backslash": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "halfslash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "jump": {
+    "frames": 5,
+    "rows": 4,
+    "cell": 64
+   },
+   "cast": {
+    "frames": 7,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "hero_royal": {
+  "anims": {
+   "idle": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "run": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "guard": {
+    "frames": 2,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "backslash": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "halfslash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "jump": {
+    "frames": 5,
+    "rows": 4,
+    "cell": 64
+   },
+   "cast": {
+    "frames": 7,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "weapon_sword": {
+  "anims": {
+   "idle": {
+    "bg": 64,
+    "fg": 64
+   },
+   "walk": {
+    "bg": 64,
+    "fg": 64
+   },
+   "guard": {
+    "bg": 64,
+    "fg": 64
+   },
+   "slash": {
+    "bg": 128,
+    "fg": 128
+   },
+   "backslash": {
+    "bg": 128,
+    "fg": 128
+   },
+   "halfslash": {
+    "bg": 128,
+    "fg": 128
+   },
+   "hurt": {
+    "bg": 64,
+    "fg": 64
+   }
+  }
+ },
+ "weapon_katana": {
+  "anims": {
+   "walk": {
+    "bg": 128,
+    "fg": 128
+   },
+   "slash": {
+    "bg": 128,
+    "fg": 128
+   }
+  }
+ },
+ "weapon_mace": {
+  "anims": {
+   "walk": {
+    "bg": 64,
+    "fg": 64
+   },
+   "slash": {
+    "bg": 192,
+    "fg": 192
+   },
+   "hurt": {
+    "bg": 64,
+    "fg": 64
+   }
+  }
+ },
+ "weapon_spear": {
+  "anims": {
+   "walk": {
+    "bg": 64,
+    "fg": 64
+   },
+   "thrust": {
+    "bg": 64,
+    "fg": 64
+   },
+   "hurt": {
+    "bg": 64,
+    "fg": 64
+   }
+  }
+ },
+ "weapon_bow": {
+  "anims": {
+   "walk": {
+    "bg": 128,
+    "fg": 128
+   },
+   "shoot": {
+    "bg": 64,
+    "fg": 64
+   },
+   "hurt": {
+    "bg": 64,
+    "fg": 64
+   }
+  }
+ },
+ "goblin": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "orc_warlord": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 192
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.45
+ },
+ "wolfman": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "skeleton_archer": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 128
+   },
+   "shoot": {
+    "frames": 13,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "minotaur": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 192
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 192
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.55
+ },
+ "bandit": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "skeleton": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 128
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 128
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "frankenstein": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "thrust": {
+    "frames": 8,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.5
+ },
+ "pirate": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 128
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 128
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "skeleton_pirate": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ },
+ "skeleton_captain": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 128
+   },
+   "slash": {
+    "frames": 6,
+    "rows": 4,
+    "cell": 128
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.5
+ },
+ "villager": {
+  "anims": {
+   "walk": {
+    "frames": 9,
+    "rows": 4,
+    "cell": 64
+   },
+   "hurt": {
+    "frames": 6,
+    "rows": 1,
+    "cell": 64
+   }
+  },
+  "scale": 1.0
+ }
+}

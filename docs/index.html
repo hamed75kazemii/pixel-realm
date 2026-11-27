@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Realm — a pixel-art action RPG</title>
+<meta name="description" content="Pixel Realm: a 5-chapter pixel-art action RPG. Sword, bow, spells, boss fights. Play in your browser, on macOS, or on iPhone.">
+<meta property="og:title" content="Pixel Realm">
+<meta property="og:description" content="Five chapters. One cursed night. Play free in your browser.">
+<meta property="og:image" content="img/shots/forest.png">
+<link rel="icon" href="img/sprites/hero_knight.png">
+<style>
+:root{--bg:#0d0a12;--panel:#17121f;--line:#3a2c46;--gold:#e8b74a;--gold2:#ffdf8a;--blood:#b3263a;--text:#e9e2f0;--mute:#9c8fae}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:17px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+img{image-rendering:pixelated;max-width:100%;display:block}
+a{color:var(--gold2)}
+nav{position:sticky;top:0;z-index:10;display:flex;gap:22px;align-items:center;padding:12px 28px;background:rgba(13,10,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav b{color:var(--gold);letter-spacing:3px;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:14px}nav a:hover{color:var(--gold2)}
+.hero{position:relative;min-height:min(88vh,820px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) brightness(.38) saturate(1.2);transform:scale(1.06)}
+.hero .in{position:relative;padding:40px 20px}
+h1{font-size:clamp(48px,10vw,120px);letter-spacing:8px;color:var(--gold);text-shadow:0 6px 0 #5a3410,0 0 40px rgba(232,183,74,.35);line-height:1}
+.tag{color:var(--text);font-size:clamp(16px,2.2vw,22px);margin:18px 0 34px;opacity:.9}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border:2px solid var(--gold);color:var(--bg);background:var(--gold);text-decoration:none;font-weight:700;letter-spacing:1px;box-shadow:4px 4px 0 #5a3410;transition:transform .1s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #5a3410}
+.btn.o{background:transparent;color:var(--gold2)}
+.cast{display:flex;gap:6px;justify-content:center;align-items:flex-end;margin-top:40px}
+.cast img{height:110px;width:auto}
+section{max-width:1120px;margin:0 auto;padding:90px 24px}
+h2{font-size:32px;color:var(--gold);letter-spacing:4px;margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:40px}
+.chap{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-bottom:56px}
+.chap:nth-child(even) .pic{order:2}
+.chap .pic{border:2px solid var(--line);box-shadow:8px 8px 0 #000}
+.chap h3{color:var(--gold2);font-size:22px;margin-bottom:6px}
+.chap .n{color:var(--blood);font-size:13px;letter-spacing:3px}
+.chap p{color:#cfc4dc}
+.boss{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:var(--panel);border-left:3px solid var(--blood)}
+.boss img{height:64px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);padding:22px}
+.card h4{color:var(--gold2);margin-bottom:6px}
+.card p{color:var(--mute);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-end}
+.row figure{text-align:center}
+.row figcaption{color:var(--mute);font-size:13px;margin-top:8px}
+.row img{height:120px;width:auto;margin:0 auto}
+.row.sm img{height:72px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.gal img{border:1px solid var(--line);cursor:zoom-in}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}td:first-child{color:var(--gold2)}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.dl .card{display:flex;flex-direction:column;gap:12px}
+.dl .card .btn{align-self:flex-start;margin-top:auto}
+code{background:#000;padding:2px 6px;color:var(--gold2)}
+ol{padding-left:20px;color:#cfc4dc;font-size:15px}
+footer{border-top:1px solid var(--line);padding:40px 24px;text-align:center;color:var(--mute);font-size:13px}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;place-items:center;z-index:50;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:92vh}
+@media(max-width:760px){.chap{grid-template-columns:1fr}.chap:nth-child(even) .pic{order:0}nav a{display:none}nav a.btn{display:inline-block}.cast img{height:70px}}
+</style>
+</head>
+<body>
+<nav><b>PIXEL REALM</b><a href="#story">Story</a><a href="#features">Features</a><a href="#gallery">Gallery</a><a href="#controls">Controls</a><a href="#download">Download</a><a class="btn" href="play/" style="padding:8px 14px;font-size:13px">PLAY</a></nav>
+
+<header class="hero">
+  <img src="img/shots/forest.png" alt="">
+  <div class="in">
+    <h1>PIXEL REALM</h1>
+    <p class="tag">Five chapters. One cursed night. A blade, a bow and a satchel of potions.</p>
+    <div class="btns">
+      <a class="btn" href="play/">▶ PLAY IN BROWSER</a>
+      <a class="btn o" href="#download">DOWNLOAD FOR MAC / iPHONE</a>
+    </div>
+    <div class="cast">
+      <img src="img/sprites/hero_slash.png" alt="Knight"><img src="img/sprites/zombie.png" alt="Zombie"><img src="img/sprites/wolfman.png" alt="Wolfman"><img src="img/sprites/dracula.png" alt="Dracula">
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <h2>THE STORY</h2>
+  <p class="sub">Count Dracula has risen. His curse spreads from the fields to the sea — and every chapter leads you one step closer to his ghost ship.</p>
+
+  <div class="chap"><img class="pic" src="img/shots/farm.png" alt="Farm"><div>
+    <span class="n">CHAPTER I</span><h3>The Burning Fields</h3>
+    <p>Night falls over Ashfield. The dead claw out of the old graveyard and goblin raiders follow, burning the fields. Old farmer Hollis begs you to drive them off before nothing is left.</p>
+    <div class="boss"><img src="img/sprites/orc_warlord.png" alt=""><span>Boss: <b>Grukk the Orc Warlord</b> — reward: <b>Bow</b></span></div></div></div>
+
+  <div class="chap"><img class="pic" src="img/shots/forest2.png" alt="Forest"><div>
+    <span class="n">CHAPTER II</span><h3>Blackwood</h3>
+    <p>Blackwood is older than any kingdom. Someone snuffed its three Moonstones, and now wolfmen and restless skeletons prowl the trails. Relight them and the forest's guardian must show itself.</p>
+    <div class="boss"><img src="img/sprites/minotaur.png" alt=""><span>Boss: <b>The Horned Warden</b> — reward: <b>Spear</b></span></div></div></div>
+
+  <div class="chap"><img class="pic" src="img/shots/town.png" alt="Town"><div>
+    <span class="n">CHAPTER III</span><h3>Shadows over Greyhaven</h3>
+    <p>The lanterns still burn, but the streets belong to cutthroats and walking bones. Rescue the trapped villagers — one of them knows why the Mayor serves the Count.</p>
+    <div class="boss"><img src="img/sprites/frankenstein.png" alt=""><span>Boss: <b>The Butcher</b> — reward: <b>Mace</b></span></div></div></div>
+
+  <div class="chap"><img class="pic" src="img/shots/beach.png" alt="Beach"><div>
+    <span class="n">CHAPTER IV</span><h3>Saltmere Cove</h3>
+    <p>Pirates load barrels of blood onto boats bound for the Count's ghost ship. Destroy the barrels before they sail — and survive a captain who brought a pistol to a sword fight.</p>
+    <div class="boss"><img src="img/sprites/skeleton_captain.png" alt=""><span>Boss: <b>Captain Bonehook</b> — reward: <b>Katana</b></span></div></div></div>
+
+  <div class="chap"><img class="pic" src="img/shots/ship.png" alt="Ship"><div>
+    <span class="n">CHAPTER V</span><h3>The Crimson Wraith</h3>
+    <p>Four blood crystals pulse below the masts, feeding the Count's undying strength. Shatter them, then end Count Dracula — forever.</p>
+    <div class="boss"><img src="img/sprites/dracula.png" alt=""><span>Final boss: <b>Count Dracula</b></span></div></div></div>
+</section>
+
+<section id="features" style="padding-top:20px">
+  <h2>FEATURES</h2>
+  <p class="sub">Built in Godot 4 with hand-composited 64px LPC sprites.</p>
+  <div class="grid">
+    <div class="card"><h4>⚔ Weighty combat</h4><p>Light and heavy attacks, charge-ups, dodge-roll with i-frames, guard and perfect parry, stamina and poise.</p></div>
+    <div class="card"><h4>🎯 Free 360° aim</h4><p>Aim with the mouse, the right stick or touch auto-aim — no four-direction lock.</p></div>
+    <div class="card"><h4>🩸 Juicy feedback</h4><p>Hit flash, hit-stop, screen shake, knockback, gore, health bars and full death animations.</p></div>
+    <div class="card"><h4>🧪 Potion spells</h4><p>Fire, frost, storm and healing — collect potions and cast them mid-fight.</p></div>
+    <div class="card"><h4>👑 5 boss fights</h4><p>Each boss has its own moveset and enrages at half health.</p></div>
+    <div class="card"><h4>💾 Saves &amp; chapters</h4><p>Auto-save after every boss, replay any chapter you've unlocked.</p></div>
+    <div class="card"><h4>🎮 Xbox controller</h4><p>Full gamepad support with rumble and fully remappable buttons.</p></div>
+    <div class="card"><h4>📱 iPhone ready</h4><p>Virtual stick and touch buttons, landscape fullscreen.</p></div>
+  </div>
+
+  <h2 style="margin-top:80px">ARMORY</h2>
+  <p class="sub">Five weapons, five skins — buy skins with coins looted from your enemies.</p>
+  <div class="row">
+    <figure><img src="img/sprites/hero_slash.png" alt=""><figcaption>Sword</figcaption></figure>
+    <figure><img src="img/sprites/hero_bow.png" alt=""><figcaption>Bow</figcaption></figure>
+    <figure><img src="img/sprites/hero_spear.png" alt=""><figcaption>Spear</figcaption></figure>
+    <figure><img src="img/sprites/hero_mace.png" alt=""><figcaption>Mace</figcaption></figure>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <figure><img src="img/sprites/hero_knight.png" alt=""><figcaption>Knight</figcaption></figure>
+    <figure><img src="img/sprites/hero_ranger.png" alt=""><figcaption>Ranger</figcaption></figure>
+    <figure><img src="img/sprites/hero_crimson.png" alt=""><figcaption>Crimson</figcaption></figure>
+    <figure><img src="img/sprites/hero_shadow.png" alt=""><figcaption>Shadow</figcaption></figure>
+    <figure><img src="img/sprites/hero_royal.png" alt=""><figcaption>Royal</figcaption></figure>
+  </div>
+  <div class="row sm" style="margin-top:34px">
+    <figure><img src="img/sprites/potion_fire.png" alt=""><figcaption>Fire</figcaption></figure>
+    <figure><img src="img/sprites/potion_frost.png" alt=""><figcaption>Frost</figcaption></figure>
+    <figure><img src="img/sprites/potion_storm.png" alt=""><figcaption>Storm</figcaption></figure>
+    <figure><img src="img/sprites/potion_heal.png" alt=""><figcaption>Heal</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:80px">BESTIARY</h2>
+  <div class="row">
+    <figure><img src="img/sprites/zombie.png" alt=""><figcaption>Zombie</figcaption></figure>
+    <figure><img src="img/sprites/goblin.png" alt=""><figcaption>Goblin</figcaption></figure>
+    <figure><img src="img/sprites/wolfman.png" alt=""><figcaption>Wolfman</figcaption></figure>
+    <figure><img src="img/sprites/skeleton_archer.png" alt=""><figcaption>Skeleton archer</figcaption></figure>
+    <figure><img src="img/sprites/bandit.png" alt=""><figcaption>Bandit</figcaption></figure>
+    <figure><img src="img/sprites/skeleton.png" alt=""><figcaption>Skeleton</figcaption></figure>
+    <figure><img src="img/sprites/pirate.png" alt=""><figcaption>Pirate</figcaption></figure>
+    <figure><img src="img/sprites/skeleton_pirate.png" alt=""><figcaption>Drowned pirate</figcaption></figure>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+  <h2>GALLERY</h2>
+  <div class="gal">
+    <img src="img/shots/farm.png" alt=""><img src="img/shots/forest.png" alt=""><img src="img/shots/town2.png" alt="">
+    <img src="img/shots/ship2.png" alt=""><img src="img/shots/menu.png" alt=""><img src="img/shots/armory.png" alt="">
+    <img src="img/shots/settings.png" alt=""><img src="img/shots/touch.png" alt=""><img src="img/shots/ship.png" alt="">
+  </div>
+</section>
+
+<section id="controls" style="padding-top:20px">
+  <h2>CONTROLS</h2>
+  <p class="sub">Every button can be remapped in Settings. F11 / ⌃⌘F toggles fullscreen.</p>
+  <table>
+    <tr><th>Action</th><th>Keyboard &amp; mouse</th><th>Xbox controller</th></tr>
+    <tr><td>Move</td><td>WASD</td><td>Left stick</td></tr>
+    <tr><td>Aim</td><td>Mouse</td><td>Right stick</td></tr>
+    <tr><td>Light attack</td><td>Left click / J</td><td>X</td></tr>
+    <tr><td>Heavy attack (hold)</td><td>Right click / K</td><td>Y</td></tr>
+    <tr><td>Dodge</td><td>Space</td><td>A</td></tr>
+    <tr><td>Guard / parry</td><td>Shift / L</td><td>RB</td></tr>
+    <tr><td>Switch weapon</td><td>Q</td><td>LB</td></tr>
+    <tr><td>Interact</td><td>E</td><td>B</td></tr>
+    <tr><td>Spells</td><td>1 – 4</td><td>D-pad</td></tr>
+    <tr><td>Pause</td><td>Esc / P</td><td>Menu</td></tr>
+  </table>
+</section>
+
+<section id="download" style="padding-top:20px">
+  <h2>DOWNLOAD</h2>
+  <p class="sub">Free. No account, no ads.</p>
+  <div class="dl">
+    <div class="card"><h4>🌐 Browser</h4><p>Runs right here — desktop Chrome, Safari, Firefox or Edge. Keyboard or controller.</p><a class="btn" href="play/">PLAY NOW</a></div>
+    <div class="card"><h4> macOS</h4><p>Universal (Apple Silicon + Intel), launches fullscreen. macOS 10.15+.</p>
+      <ol><li>Unzip and drag <code>PixelRealm.app</code> to Applications.</li><li>First launch: right-click → <b>Open</b> (the app isn't notarized).</li></ol>
+      <a class="btn" href="downloads/PixelRealm-macOS.zip">DOWNLOAD .ZIP</a></div>
+    <div class="card"><h4>📱 iPhone</h4><p>Build it yourself with Xcode until the App Store release.</p>
+      <ol><li>Clone the repo and open it in Godot 4.4.</li><li>Project → Export → iOS: enter your Apple Team ID, Export Project.</li><li>Open the <code>.xcodeproj</code>, plug in your iPhone, press ▶ Run.</li></ol>
+      <a class="btn o" href="https://github.com/" id="repo">SOURCE ON GITHUB</a></div>
+  </div>
+</section>
+
+<footer>
+  Pixel Realm · made with Godot 4<br>
+  Character &amp; world art: Liberated Pixel Cup contributors (CC-BY-SA / OGA-BY) via the Universal LPC Spritesheet Generator and LPC Revised by ElizaWy · Music: Ninja Adventure by Pixel-Boy &amp; AAA (CC0).<br>
+  Full credits in <a href="CREDITS.md">CREDITS.md</a>.
+</footer>
+
+<div id="lb" onclick="this.style.display='none'"><img alt=""></div>
+<script>
+document.querySelectorAll('.gal img,.chap .pic').forEach(i=>i.onclick=()=>{const l=document.getElementById('lb');l.querySelector('img').src=i.src;l.style.display='grid'});
+</script>
+</body>
+</html>
